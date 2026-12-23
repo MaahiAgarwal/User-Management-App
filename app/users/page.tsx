@@ -1,7 +1,23 @@
 import Link from "next/link";
 import { getUsers } from "@/lib/users";
+import UsersDirectoryClient from "./UsersDirectoryClient";
 
-export default async function UsersPage() {
+const PAGE_SIZE = 3;
+
+interface UsersPageProps {
+  searchParams: Promise<{ page?: string | string[] }>;
+}
+
+export default async function UsersPage({ searchParams }: UsersPageProps) {
+  const resolvedParams = await searchParams;
+  const rawPage = Array.isArray(resolvedParams.page)
+    ? resolvedParams.page[0]
+    : resolvedParams.page;
+
+  const parsedPage = Number.parseInt(rawPage ?? "1", 10);
+  const currentPage =
+    Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+
   const users = await getUsers();
 
   return (
@@ -37,57 +53,11 @@ export default async function UsersPage() {
           </div>
         </div>
 
-        {/* User List Card */}
-        <section aria-label="Users list" className="mt-8">
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-            <ul className="divide-y divide-slate-200">
-              {users.map((user) => {
-                const isActive = user.status === "Active";
-
-                return (
-                  <li
-                    key={user.id}
-                    className="flex flex-col gap-3 p-5 transition hover:bg-slate-50/80 sm:flex-row sm:items-center sm:justify-between"
-                  >
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2.5">
-                        <Link
-                          href={`/users/${user.id}`}
-                          className="truncate text-base font-semibold text-slate-900 hover:text-indigo-600"
-                        >
-                          {user.name}
-                        </Link>
-                        <span className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
-                          {user.role}
-                        </span>
-                      </div>
-                      <p className="mt-1 truncate text-sm text-slate-500">{user.email}</p>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-4 sm:justify-end">
-                      <span
-                        className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${
-                          isActive
-                            ? "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20"
-                            : "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20"
-                        }`}
-                      >
-                        {user.status}
-                      </span>
-
-                      <Link
-                        href={`/users/${user.id}`}
-                        className="text-sm font-semibold text-indigo-600 hover:text-indigo-700"
-                      >
-                        Details →
-                      </Link>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
+        <UsersDirectoryClient
+          users={users}
+          currentPage={currentPage}
+          pageSize={PAGE_SIZE}
+        />
       </main>
     </div>
   );
