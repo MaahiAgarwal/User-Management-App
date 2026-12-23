@@ -22,7 +22,7 @@ async function UserDetailsContent({
 
   return (
     <>
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <Link
           href="/users"
           className="text-sm font-medium text-slate-600 hover:text-slate-900"
@@ -30,7 +30,7 @@ async function UserDetailsContent({
           ← Back to Users
         </Link>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap gap-3">
           <Link
             href={`/users/${user.id}/edit`}
             className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-xs hover:bg-slate-50"
