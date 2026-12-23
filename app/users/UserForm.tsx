@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { User, UserRole, UserStatus } from "@/lib/users";
+import type { User, UserRole, UserStatus } from "@/lib/users";
+import ConfirmModal from "@/components/ui/ConfirmModal";
 
 interface UserFormProps {
   mode: "create" | "edit";
@@ -16,15 +17,17 @@ export default function UserForm({ mode, initialUser }: UserFormProps) {
   const [role, setRole] = useState<UserRole>(initialUser?.role ?? "Viewer");
   const [status, setStatus] = useState<UserStatus>(initialUser?.status ?? "Active");
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [confirmError, setConfirmError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   function handleOpenConfirm(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setError(null);
+    setFormError(null);
+    setConfirmError(null);
 
     if (!name.trim() || !email.trim()) {
-      setError("Please fill in both name and email.");
+      setFormError("Please fill in both name and email.");
       return;
     }
 
@@ -33,7 +36,7 @@ export default function UserForm({ mode, initialUser }: UserFormProps) {
 
   async function handleConfirmedSave() {
     setSubmitting(true);
-    setError(null);
+    setConfirmError(null);
 
     try {
       const url =
@@ -53,8 +56,7 @@ export default function UserForm({ mode, initialUser }: UserFormProps) {
 
       const data = await response.json();
       if (!response.ok) {
-        setError(data.error || "Failed to save user.");
-        setConfirmOpen(false);
+        setConfirmError(data.error || "Failed to save user.");
         setSubmitting(false);
         return;
       }
@@ -63,8 +65,7 @@ export default function UserForm({ mode, initialUser }: UserFormProps) {
       router.push(mode === "create" ? "/users" : `/users/${initialUser?.id}`);
       router.refresh();
     } catch {
-      setError("Network error while saving user.");
-      setConfirmOpen(false);
+      setConfirmError("Network error while saving user.");
       setSubmitting(false);
     }
   }
@@ -77,9 +78,9 @@ export default function UserForm({ mode, initialUser }: UserFormProps) {
         onSubmit={handleOpenConfirm}
         className="space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-xs"
       >
-        {error && (
+        {formError && (
           <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            {error}
+            {formError}
           </div>
         )}
 
@@ -146,7 +147,7 @@ export default function UserForm({ mode, initialUser }: UserFormProps) {
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-2">
+        <div className="flex flex-col-reverse gap-2.5 pt-2 sm:flex-row sm:justify-end sm:gap-3">
           <button
             type="button"
             onClick={() => router.back()}
@@ -164,58 +165,27 @@ export default function UserForm({ mode, initialUser }: UserFormProps) {
         </div>
       </form>
 
-      {confirmOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="save-confirm-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-[1px]"
-        >
-          <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl">
-            <div className="flex items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-sm font-bold text-indigo-600 ring-1 ring-inset ring-indigo-600/20">
-                ?
-              </div>
-              <div>
-                <h2
-                  id="save-confirm-title"
-                  className="text-base font-semibold text-slate-900"
-                >
-                  {isCreate ? "Add New User?" : "Save User Changes?"}
-                </h2>
-                <p className="mt-1.5 text-sm text-slate-600">
-                  {isCreate
-                    ? `Are you sure you want to add ${name.trim()} (${role}, ${status}) as a new user?`
-                    : `Are you sure you want to update the details for ${name.trim()}?`}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-6 flex items-center justify-end gap-3">
-              <button
-                type="button"
-                disabled={submitting}
-                onClick={() => setConfirmOpen(false)}
-                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                disabled={submitting}
-                onClick={handleConfirmedSave}
-                className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-700 disabled:opacity-50"
-              >
-                {submitting
-                  ? "Saving..."
-                  : isCreate
-                  ? "Confirm Add"
-                  : "Confirm Save"}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmModal
+        open={confirmOpen}
+        title={isCreate ? "Add New User?" : "Save User Changes?"}
+        description={
+          isCreate
+            ? `Are you sure you want to add ${name.trim()} (${role}, ${status}) as a new user?`
+            : `Are you sure you want to update the details for ${name.trim()}?`
+        }
+        confirmLabel={
+          submitting
+            ? "Saving..."
+            : isCreate
+              ? "Confirm Add"
+              : "Confirm Save"
+        }
+        variant="primary"
+        loading={submitting}
+        error={confirmError}
+        onConfirm={handleConfirmedSave}
+        onCancel={() => setConfirmOpen(false)}
+      />
     </>
   );
 }

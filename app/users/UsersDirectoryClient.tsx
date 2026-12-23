@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { User, UserRole, UserStatus } from "@/lib/users";
+import { RoleBadge, StatusBadge } from "@/components/ui/UserBadges";
 
 type RoleFilter = "All" | UserRole;
 type StatusFilter = "All" | UserStatus;
@@ -157,40 +158,28 @@ export default function UsersDirectoryClient({
         ) : (
           <ul className="divide-y divide-slate-200">
             {paginatedUsers.map((user) => {
-              const isActive = user.status === "Active";
-
               return (
                 <li
                   key={user.id}
                   className="flex flex-col gap-3 p-5 transition hover:bg-slate-50/80 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex min-w-0 flex-wrap items-center gap-2.5">
                       <Link
                         href={`/users/${user.id}`}
                         className="truncate text-base font-semibold text-slate-900 hover:text-indigo-600"
                       >
                         {user.name}
                       </Link>
-                      <span className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
-                        {user.role}
-                      </span>
+                      <RoleBadge role={user.role} />
                     </div>
                     <p className="mt-1 truncate text-sm text-slate-500">
                       {user.email}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between gap-4 sm:justify-end">
-                    <span
-                      className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${
-                        isActive
-                          ? "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20"
-                          : "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20"
-                      }`}
-                    >
-                      {user.status}
-                    </span>
+                  <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
+                    <StatusBadge status={user.status} />
 
                     <Link
                       href={`/users/${user.id}`}
@@ -216,7 +205,7 @@ export default function UsersDirectoryClient({
           <span className="font-semibold text-slate-800">{totalPages}</span>
         </p>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {safePage > 1 ? (
             <Link
               href={`/users?page=${safePage - 1}`}

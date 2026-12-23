@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getUserById } from "@/lib/users";
+import { RoleBadge, StatusBadge } from "@/components/ui/UserBadges";
 import UserForm from "../../UserForm";
 
 interface EditUserPageProps {
@@ -19,8 +20,6 @@ async function EditUserContent({
   if (!user) {
     notFound();
   }
-
-  const isActive = user.status === "Active";
 
   return (
     <>
@@ -65,18 +64,9 @@ async function EditUserContent({
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
-            <span className="inline-flex items-center rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">
-              Role: {user.role}
-            </span>
-            <span
-              className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${
-                isActive
-                  ? "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20"
-                  : "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20"
-              }`}
-            >
-              {user.status}
-            </span>
+            <span className="text-xs font-medium text-slate-500">Role:</span>
+            <RoleBadge role={user.role} />
+            <StatusBadge status={user.status} />
           </div>
 
           <dl className="mt-5 space-y-2.5 border-t border-slate-100 pt-4 text-xs">
