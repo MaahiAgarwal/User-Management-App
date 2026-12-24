@@ -4,6 +4,9 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { User, UserRole, UserStatus } from "@/lib/users";
 import { RoleBadge, StatusBadge } from "@/components/ui/UserBadges";
+import PageHeader from "@/components/ui/PageHeader";
+import UserForm from "../forms/UserForm";
+import DeleteUserButton from "../[id]/actions/DeleteUserButton";
 
 type RoleFilter = "All" | UserRole;
 type StatusFilter = "All" | UserStatus;
@@ -15,16 +18,22 @@ interface UsersDirectoryClientProps {
   users: User[];
   currentPage: number;
   pageSize: number;
+  initialRole: RoleFilter;
+  initialStatus: StatusFilter;
 }
 
 export default function UsersDirectoryClient({
   users,
   currentPage,
   pageSize,
+  initialRole,
+  initialStatus,
 }: UsersDirectoryClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
-  const [roleFilter, setRoleFilter] = useState<RoleFilter>("All");
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>("All");
+  const [roleFilter, setRoleFilter] = useState<RoleFilter>(initialRole);
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>(initialStatus);
+  const [isAddFormOpen, setIsAddFormOpen] = useState(false);
+  const [editingUserId, setEditingUserId] = useState<string | null>(null);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const hasActiveFilters =
@@ -57,8 +66,65 @@ export default function UsersDirectoryClient({
     setStatusFilter("All");
   }
 
+  function getPageHref(page: number) {
+    const params = new URLSearchParams({ page: String(page) });
+    if (roleFilter !== "All") params.set("role", roleFilter);
+    if (statusFilter !== "All") params.set("status", statusFilter);
+    return `/users?${params.toString()}`;
+  }
+
   return (
-    <section aria-label="Users list" className="mt-8 space-y-4">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <PageHeader
+          eyebrow="Directory"
+          title="Users"
+          description={`View team accounts (${users.length} total) and manage any profile.`}
+          actions={
+            <>
+              <Link
+                href="/dashboard"
+                className="inline-flex flex-1 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-xs transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:flex-none"
+              >
+                Back to Dashboard
+              </Link>
+              <button
+                type="button"
+                aria-expanded={isAddFormOpen}
+                onClick={() => {
+                  setIsAddFormOpen((isOpen) => !isOpen);
+                  setEditingUserId(null);
+                }}
+                className="inline-flex flex-1 items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:flex-none"
+              >
+                {isAddFormOpen ? "Close Add Form" : "+ Add User"}
+              </button>
+            </>
+          }
+        />
+
+        {isAddFormOpen && (
+          <section aria-label="Add user" className="mt-6 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base font-semibold text-slate-900">
+                Add a user
+              </h2>
+              <Link
+                href="/users/new"
+                className="text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+              >
+                Open full-page form
+              </Link>
+            </div>
+            <UserForm
+              mode="create"
+              onSaved={() => setIsAddFormOpen(false)}
+              onCancel={() => setIsAddFormOpen(false)}
+            />
+          </section>
+        )}
+
+        <section aria-label="Users list" className="mt-8 space-y-4">
       {/* Search + Role & Status Filter Controls */}
       <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -158,36 +224,82 @@ export default function UsersDirectoryClient({
         ) : (
           <ul className="divide-y divide-slate-200">
             {paginatedUsers.map((user) => {
+              const isEditing = editingUserId === user.id;
+
               return (
                 <li
                   key={user.id}
-                  className="flex flex-col gap-3 p-5 transition hover:bg-slate-50/80 sm:flex-row sm:items-center sm:justify-between"
+                  className="p-5 transition hover:bg-slate-50/80"
                 >
-                  <div className="min-w-0">
-                    <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="min-w-0">
+                      <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+                        <Link
+                          href={`/users/${user.id}`}
+                          className="truncate text-base font-semibold text-slate-900 hover:text-indigo-600"
+                        >
+                          {user.name}
+                        </Link>
+                        <RoleBadge role={user.role} />
+                      </div>
+                      <p className="mt-1 truncate text-sm text-slate-500">
+                        {user.email}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+                      <StatusBadge status={user.status} />
                       <Link
                         href={`/users/${user.id}`}
-                        className="truncate text-base font-semibold text-slate-900 hover:text-indigo-600"
+                        className="rounded-lg px-2 py-1 text-sm font-semibold text-indigo-600 hover:bg-indigo-50 hover:text-indigo-700"
                       >
-                        {user.name}
+                        Details
                       </Link>
-                      <RoleBadge role={user.role} />
+                      <button
+                        type="button"
+                        aria-expanded={isEditing}
+                        onClick={() => {
+                          setIsAddFormOpen(false);
+                          setEditingUserId(isEditing ? null : user.id);
+                        }}
+                        className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                      >
+                        {isEditing ? "Close Edit" : "Edit"}
+                      </button>
+                      <DeleteUserButton
+                        userId={user.id}
+                        userName={user.name}
+                        onDeleted={() =>
+                          setEditingUserId((current) =>
+                            current === user.id ? null : current
+                          )
+                        }
+                      />
                     </div>
-                    <p className="mt-1 truncate text-sm text-slate-500">
-                      {user.email}
-                    </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
-                    <StatusBadge status={user.status} />
-
-                    <Link
-                      href={`/users/${user.id}`}
-                      className="text-sm font-semibold text-indigo-600 hover:text-indigo-700"
-                    >
-                      Details →
-                    </Link>
-                  </div>
+                  {isEditing && (
+                    <div className="mt-5 space-y-3 border-t border-slate-100 pt-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="text-sm font-semibold text-slate-900">
+                          Edit {user.name}
+                        </h3>
+                        <Link
+                          href={`/users/${user.id}/edit`}
+                          className="text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+                        >
+                          Open full-page editor
+                        </Link>
+                      </div>
+                      <UserForm
+                        key={user.id}
+                        mode="edit"
+                        initialUser={user}
+                        onSaved={() => setEditingUserId(null)}
+                        onCancel={() => setEditingUserId(null)}
+                      />
+                    </div>
+                  )}
                 </li>
               );
             })}
@@ -208,7 +320,7 @@ export default function UsersDirectoryClient({
         <div className="flex flex-wrap items-center gap-2">
           {safePage > 1 ? (
             <Link
-              href={`/users?page=${safePage - 1}`}
+              href={getPageHref(safePage - 1)}
               className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
             >
               ← Previous
@@ -226,7 +338,7 @@ export default function UsersDirectoryClient({
             return (
               <Link
                 key={pageNum}
-                href={`/users?page=${pageNum}`}
+                href={getPageHref(pageNum)}
                 aria-current={isCurrent ? "page" : undefined}
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
                   isCurrent
@@ -241,7 +353,7 @@ export default function UsersDirectoryClient({
 
           {safePage < totalPages ? (
             <Link
-              href={`/users?page=${safePage + 1}`}
+              href={getPageHref(safePage + 1)}
               className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
             >
               Next →
@@ -253,6 +365,8 @@ export default function UsersDirectoryClient({
           )}
         </div>
       </nav>
-    </section>
+        </section>
+      </main>
+    </div>
   );
 }

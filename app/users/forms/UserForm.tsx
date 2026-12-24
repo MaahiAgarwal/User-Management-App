@@ -8,9 +8,16 @@ import ConfirmModal from "@/components/ui/ConfirmModal";
 interface UserFormProps {
   mode: "create" | "edit";
   initialUser?: User;
+  onSaved?: () => void;
+  onCancel?: () => void;
 }
 
-export default function UserForm({ mode, initialUser }: UserFormProps) {
+export default function UserForm({
+  mode,
+  initialUser,
+  onSaved,
+  onCancel,
+}: UserFormProps) {
   const router = useRouter();
   const [name, setName] = useState(initialUser?.name ?? "");
   const [email, setEmail] = useState(initialUser?.email ?? "");
@@ -62,6 +69,12 @@ export default function UserForm({ mode, initialUser }: UserFormProps) {
       }
 
       setConfirmOpen(false);
+      if (onSaved) {
+        onSaved();
+        router.refresh();
+        return;
+      }
+
       router.push(mode === "create" ? "/users" : `/users/${initialUser?.id}`);
       router.refresh();
     } catch {
@@ -150,7 +163,7 @@ export default function UserForm({ mode, initialUser }: UserFormProps) {
         <div className="flex flex-col-reverse gap-2.5 pt-2 sm:flex-row sm:justify-end sm:gap-3">
           <button
             type="button"
-            onClick={() => router.back()}
+            onClick={() => (onCancel ? onCancel() : router.back())}
             className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
             Cancel

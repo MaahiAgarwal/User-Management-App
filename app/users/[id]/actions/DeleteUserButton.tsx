@@ -7,11 +7,13 @@ import ConfirmModal from "@/components/ui/ConfirmModal";
 interface DeleteUserButtonProps {
   userId: string;
   userName: string;
+  onDeleted?: () => void;
 }
 
 export default function DeleteUserButton({
   userId,
   userName,
+  onDeleted,
 }: DeleteUserButtonProps) {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
@@ -35,6 +37,12 @@ export default function DeleteUserButton({
       }
 
       setIsOpen(false);
+      if (onDeleted) {
+        onDeleted();
+        router.refresh();
+        return;
+      }
+
       router.push("/users");
       router.refresh();
     } catch {
