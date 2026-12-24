@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
+import PrimaryNavigation from "@/components/ui/PrimaryNavigation";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,38 +28,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
-        <header className="border-b border-slate-200 bg-white">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <body className="flex min-h-full flex-col bg-soft-blue text-slate-900">
+        <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 shadow-xs backdrop-blur">
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
             <Link
               href="/"
-              className="text-sm font-bold tracking-tight text-slate-900 hover:text-indigo-600"
+              className="shrink-0 text-base font-bold tracking-tight text-slate-900 hover:text-accent-ink"
             >
               User Management
             </Link>
-            <nav
-              aria-label="Primary navigation"
-              className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-slate-600"
-            >
-              <Link href="/" className="hover:text-indigo-600">
-                Home
-              </Link>
-              <Link href="/about" className="hover:text-indigo-600">
-                About
-              </Link>
-              <Link href="/users" className="hover:text-indigo-600">
-                Users
-              </Link>
-              <Link href="/contact" className="hover:text-indigo-600">
-                Contact
-              </Link>
-              <Link href="/faqs" className="hover:text-indigo-600">
-                FAQs
-              </Link>
-              <Link href="/dashboard" className="hover:text-indigo-600">
-                Dashboard
-              </Link>
-            </nav>
+            <PrimaryNavigation />
           </div>
         </header>
         {children}

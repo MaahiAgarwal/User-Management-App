@@ -92,7 +92,7 @@ export default function UserForm({
         className="space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-xs"
       >
         {formError && (
-          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="rounded-lg border border-very-light-red bg-very-light-red px-4 py-3 text-sm text-accent-ink">
             {formError}
           </div>
         )}
@@ -171,7 +171,7 @@ export default function UserForm({
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-700 disabled:opacity-50"
+            className="rounded-lg bg-very-light-red px-4 py-2 text-sm font-semibold text-slate-900 shadow-xs transition hover:bg-very-light-green disabled:opacity-50"
           >
             {isCreate ? "Create User" : "Save Changes"}
           </button>

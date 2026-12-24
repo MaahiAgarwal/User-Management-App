@@ -95,7 +95,7 @@ export default function UsersDirectoryClient({
                   setIsAddFormOpen((isOpen) => !isOpen);
                   setEditingUserId(null);
                 }}
-                className="inline-flex flex-1 items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:flex-none"
+                className="inline-flex flex-1 items-center justify-center rounded-lg bg-very-light-red px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-xs transition hover:bg-very-light-green focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:flex-none"
               >
                 {isAddFormOpen ? "Close Add Form" : "+ Add User"}
               </button>
@@ -111,7 +111,7 @@ export default function UsersDirectoryClient({
               </h2>
               <Link
                 href="/users/new"
-                className="text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+                className="text-sm font-semibold text-accent-ink hover:text-slate-900"
               >
                 Open full-page form
               </Link>
@@ -181,8 +181,8 @@ export default function UsersDirectoryClient({
                   aria-pressed={isSelected}
                   className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                     isSelected
-                      ? "bg-indigo-600 text-white shadow-2xs"
-                      : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                      ? "bg-very-light-red text-slate-900 shadow-2xs"
+                      : "border border-slate-200 bg-very-light-green text-slate-900 hover:bg-very-light-green/70"
                   }`}
                 >
                   {role}
@@ -203,8 +203,8 @@ export default function UsersDirectoryClient({
                   aria-pressed={isSelected}
                   className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                     isSelected
-                      ? "bg-indigo-600 text-white shadow-2xs"
-                      : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                      ? "bg-very-light-red text-slate-900 shadow-2xs"
+                      : "border border-slate-200 bg-very-light-green text-slate-900 hover:bg-very-light-green/70"
                   }`}
                 >
                   {status}
@@ -236,7 +236,7 @@ export default function UsersDirectoryClient({
                       <div className="flex min-w-0 flex-wrap items-center gap-2.5">
                         <Link
                           href={`/users/${user.id}`}
-                          className="truncate text-base font-semibold text-slate-900 hover:text-indigo-600"
+                          className="truncate text-base font-semibold text-slate-900 hover:text-accent-ink"
                         >
                           {user.name}
                         </Link>
@@ -251,7 +251,7 @@ export default function UsersDirectoryClient({
                       <StatusBadge status={user.status} />
                       <Link
                         href={`/users/${user.id}`}
-                        className="rounded-lg px-2 py-1 text-sm font-semibold text-indigo-600 hover:bg-indigo-50 hover:text-indigo-700"
+                        className="rounded-lg px-2 py-1 text-sm font-semibold text-accent-ink hover:bg-very-light-green hover:text-slate-900"
                       >
                         Details
                       </Link>
@@ -286,7 +286,7 @@ export default function UsersDirectoryClient({
                         </h3>
                         <Link
                           href={`/users/${user.id}/edit`}
-                          className="text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+                          className="text-sm font-semibold text-accent-ink hover:text-slate-900"
                         >
                           Open full-page editor
                         </Link>
@@ -342,7 +342,7 @@ export default function UsersDirectoryClient({
                 aria-current={isCurrent ? "page" : undefined}
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
                   isCurrent
-                    ? "bg-indigo-600 text-white"
+                    ? "bg-very-light-red text-slate-900"
                     : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
               >

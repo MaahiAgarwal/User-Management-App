@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --very-light-red: #fff0f0;
+  --very-light-green: #effaf3;
+  --soft-blue: #e8f9fd;
+  --accent-ink: #1d1110;
+  --foreground: #1d1110;
+  --muted-foreground: #566b72;
+  --surface-border: #d3e6e9;
+  --background: var(--soft-blue);
 }
 
 @theme inline {
+  --color-very-light-red: var(--very-light-red);
+  --color-very-light-green: var(--very-light-green);
+  --color-soft-blue: var(--soft-blue);
+  --color-accent-ink: var(--accent-ink);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-slate-50: var(--soft-blue);
+  --color-slate-100: #d8f1f5;
+  --color-slate-200: var(--surface-border);
+  --color-slate-300: #bfd8dd;
+  --color-slate-400: #8ba1a5;
+  --color-slate-500: var(--muted-foreground);
+  --color-slate-600: #40545c;
+  --color-slate-700: #31434a;
+  --color-slate-800: #233239;
+  --color-slate-900: var(--foreground);
+  --color-indigo-50: var(--soft-blue);
+  --color-indigo-100: var(--very-light-red);
+  --color-indigo-300: var(--very-light-green);
+  --color-indigo-500: #526c74;
+  --color-indigo-600: var(--very-light-red);
+  --color-indigo-700: var(--very-light-green);
+  --color-indigo-900: var(--accent-ink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }

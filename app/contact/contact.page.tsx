@@ -33,7 +33,7 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <aside className="space-y-4 lg:col-span-4">
             <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              <p className="text-xs font-semibold uppercase tracking-wider text-accent-ink">
                 Support
               </p>
               <h2 className="mt-2 text-base font-semibold text-slate-900">
@@ -46,7 +46,7 @@ export default function ContactPage() {
               </p>
             </section>
             <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              <p className="text-xs font-semibold uppercase tracking-wider text-accent-ink">
                 Demo note
               </p>
               <p className="mt-2 text-sm leading-6 text-slate-600">
@@ -65,7 +65,7 @@ export default function ContactPage() {
               {submitted && (
                 <div
                   role="status"
-                  className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+                  className="rounded-lg border border-very-light-green bg-very-light-green px-4 py-3 text-sm text-slate-900"
                 >
                   Thanks for your inquiry. This demo has not sent or stored the
                   message.
@@ -146,7 +146,7 @@ export default function ContactPage() {
                 </Link>
                 <button
                   type="submit"
-                  className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                  className="rounded-lg bg-very-light-red px-4 py-2 text-sm font-semibold text-slate-900 shadow-xs transition hover:bg-very-light-green focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
                 >
                   Send Inquiry
                 </button>

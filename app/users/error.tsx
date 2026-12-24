@@ -16,8 +16,8 @@ export default function UsersError({ error, reset }: UsersErrorProps) {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <main className="mx-auto flex max-w-xl flex-col items-center justify-center px-4 py-16 text-center">
-        <div className="w-full rounded-xl border border-red-200 bg-white p-8 shadow-xs">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-lg font-bold text-red-600 ring-1 ring-inset ring-red-600/20">
+        <div className="w-full rounded-xl border border-very-light-red bg-white p-8 shadow-xs">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-very-light-red text-lg font-bold text-accent-ink ring-1 ring-inset ring-slate-200">
             !
           </div>
 
@@ -38,7 +38,7 @@ export default function UsersError({ error, reset }: UsersErrorProps) {
             <button
               type="button"
               onClick={reset}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-700"
+              className="rounded-lg bg-very-light-red px-4 py-2 text-sm font-semibold text-slate-900 shadow-xs transition hover:bg-very-light-green"
             >
               Try Again
             </button>
