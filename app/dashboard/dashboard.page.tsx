@@ -9,6 +9,7 @@ const SIDEBAR_LINKS = [
   { href: "/about", label: "About" },
   { href: "/users", label: "Users" },
   { href: "/contact", label: "Contact" },
+  { href: "/faqs", label: "FAQs" },
   { href: "/dashboard", label: "Dashboard" },
 ] as const;
 
