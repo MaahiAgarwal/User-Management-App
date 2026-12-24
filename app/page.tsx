@@ -1,91 +1,189 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { getUsers } from "@/lib/users";
+import PageHeader from "@/components/ui/PageHeader";
+import { RoleBadge, StatusBadge } from "@/components/ui/UserBadges";
+import { getUsers, type UserRole } from "@/lib/users";
+
+export const metadata: Metadata = {
+  title: "Dashboard | User Management",
+  description:
+    "Live overview of total, active, and inactive team accounts and role distribution.",
+};
+
+const ROLES: UserRole[] = ["Admin", "Editor", "Viewer"];
 
 export default async function DashboardPage() {
   const users = await getUsers();
-  const activeCount = users.filter((u) => u.status === "Active").length;
-  const inactiveCount = users.length - activeCount;
+
+  const totalUsers = users.length;
+  const activeUsers = users.filter((user) => user.status === "Active").length;
+  const inactiveUsers = users.filter(
+    (user) => user.status === "Inactive"
+  ).length;
+
+  const roleCounts: Record<UserRole, number> = {
+    Admin: users.filter((user) => user.role === "Admin").length,
+    Editor: users.filter((user) => user.role === "Editor").length,
+    Viewer: users.filter((user) => user.role === "Viewer").length,
+  };
+
+  const recentUsers = users.slice(0, 4);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-        {/* Top Header */}
-        <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
-              Overview
+      <main className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+        <PageHeader
+          eyebrow="Overview"
+          title="User Management Dashboard"
+          description="Monitor account status totals, role distribution, and recent team members."
+          actions={
+            <>
+              <Link
+                href="/users"
+                className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-xs transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+              >
+                View Directory
+              </Link>
+              <Link
+                href="/users/new"
+                className="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+              >
+                + Add User
+              </Link>
+            </>
+          }
+        />
+
+        {/* Primary User & Status Metrics */}
+        <section
+          aria-label="User status summary"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-3"
+        >
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Total Users
             </p>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              User Management Dashboard
-            </h1>
-            <p className="mt-1 text-sm text-slate-600">
-              Monitor account counts and jump straight into user records.
+            <p className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+              {totalUsers}
+            </p>
+            <p className="mt-1 text-xs text-slate-500">
+              All registered accounts in store
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
-            <Link
-              href="/users"
-              className="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-            >
-              Manage Users
-            </Link>
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Active Users
+              </p>
+              <StatusBadge status="Active" />
+            </div>
+            <p className="mt-2 text-3xl font-bold tracking-tight text-emerald-700">
+              {activeUsers}
+            </p>
+            <p className="mt-1 text-xs text-slate-500">
+              Accounts with active access
+            </p>
           </div>
-        </div>
 
-        {/* Stat Cards */}
-        <section aria-label="User summary metrics" className="mt-8">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-500">Total Users</span>
-                <span className="h-2.5 w-2.5 rounded-full bg-indigo-500" />
-              </div>
-              <p className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
-                {users.length}
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Inactive Users
               </p>
-              <p className="mt-2 text-xs text-slate-500">All registered team accounts</p>
+              <StatusBadge status="Inactive" />
             </div>
-
-            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-500">Active Users</span>
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-              </div>
-              <p className="mt-3 text-3xl font-bold tracking-tight text-emerald-700">
-                {activeCount}
-              </p>
-              <p className="mt-2 text-xs text-slate-500">Currently enabled for access</p>
-            </div>
-
-            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-500">Inactive Users</span>
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
-              </div>
-              <p className="mt-3 text-3xl font-bold tracking-tight text-amber-700">
-                {inactiveCount}
-              </p>
-              <p className="mt-2 text-xs text-slate-500">Paused or pending activation</p>
-            </div>
+            <p className="mt-2 text-3xl font-bold tracking-tight text-amber-700">
+              {inactiveUsers}
+            </p>
+            <p className="mt-1 text-xs text-slate-500">
+              Paused or suspended accounts
+            </p>
           </div>
         </section>
 
-        {/* Quick Navigation Panel */}
-        <section className="mt-8 rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="text-base font-semibold text-slate-900">Directory & Profiles</h2>
-              <p className="text-sm text-slate-600">
-                Browse all users, inspect roles, or open an individual profile.
-              </p>
+        {/* Role Breakdown & Recent Users */}
+        <section
+          aria-label="Role breakdown and recent accounts"
+          className="grid grid-cols-1 gap-6 lg:grid-cols-12"
+        >
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-5">
+            <h2 className="text-base font-semibold text-slate-900">
+              Role Breakdown
+            </h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Click a role to filter the directory.
+            </p>
+
+            <ul className="mt-4 divide-y divide-slate-200">
+              {ROLES.map((role) => (
+                <li key={role} className="py-3 first:pt-0 last:pb-0">
+                  <Link
+                    href={`/users?role=${role}`}
+                    className="flex items-center justify-between rounded-lg transition hover:bg-slate-50"
+                  >
+                    <RoleBadge role={role} />
+                    <span className="text-sm font-semibold text-slate-900">
+                      {roleCounts[role]}{" "}
+                      <span className="font-normal text-slate-500">
+                        {roleCounts[role] === 1 ? "user" : "users"} →
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs lg:col-span-7">
+            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+              <div>
+                <h2 className="text-base font-semibold text-slate-900">
+                  Recent Users
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Quick access to user profiles and details.
+                </p>
+              </div>
+              <Link
+                href="/users"
+                className="text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+              >
+                See all →
+              </Link>
             </div>
-            <Link
-              href="/users"
-              className="text-sm font-semibold text-indigo-600 hover:text-indigo-700"
-            >
-              Open user list →
-            </Link>
+
+            {recentUsers.length === 0 ? (
+              <div className="p-8 text-center text-sm text-slate-500">
+                No users found. Add a user to get started.
+              </div>
+            ) : (
+              <ul className="divide-y divide-slate-200">
+                {recentUsers.map((user) => (
+                  <li
+                    key={user.id}
+                    className="flex flex-col gap-2.5 px-5 py-3.5 transition hover:bg-slate-50/80 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="min-w-0">
+                      <Link
+                        href={`/users/${user.id}`}
+                        className="truncate text-sm font-semibold text-slate-900 hover:text-indigo-600"
+                      >
+                        {user.name}
+                      </Link>
+                      <p className="truncate text-xs text-slate-500">
+                        {user.email}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+                      <RoleBadge role={user.role} />
+                      <StatusBadge status={user.status} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </section>
       </main>
