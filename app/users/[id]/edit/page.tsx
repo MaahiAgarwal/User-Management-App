@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getUserById } from "@/lib/users";
@@ -7,6 +8,25 @@ import UserForm from "../../UserForm";
 
 interface EditUserPageProps {
   params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: EditUserPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const user = await getUserById(id);
+
+  if (!user) {
+    return {
+      title: "User Not Found",
+      description: "The requested user record could not be found.",
+    };
+  }
+
+  return {
+    title: `Edit ${user.name}`,
+    description: `Update profile details, role (${user.role}), and status for ${user.name}.`,
+  };
 }
 
 async function EditUserContent({

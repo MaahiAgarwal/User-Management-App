@@ -5,7 +5,7 @@ import { RoleBadge, StatusBadge } from "@/components/ui/UserBadges";
 import { getUsers, type UserRole } from "@/lib/users";
 
 export const metadata: Metadata = {
-  title: "Dashboard | User Management",
+  title: "Dashboard",
   description:
     "Live overview of total, active, and inactive team accounts and role distribution.",
 };
