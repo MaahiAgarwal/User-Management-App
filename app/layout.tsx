@@ -52,6 +52,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/contact" className="hover:text-indigo-600">
                 Contact
               </Link>
+              <Link href="/faqs" className="hover:text-indigo-600">
+                FAQs
+              </Link>
               <Link href="/dashboard" className="hover:text-indigo-600">
                 Dashboard
               </Link>
