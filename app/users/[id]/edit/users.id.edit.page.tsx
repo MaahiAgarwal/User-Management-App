@@ -48,7 +48,7 @@ async function EditUserContent({
         <div>
           <Link
             href={`/users/${user.id}`}
-            className="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-700"
+            className="inline-flex items-center text-sm font-medium text-accent-ink hover:text-slate-900"
           >
             ← Back to Profile
           </Link>
@@ -67,7 +67,7 @@ async function EditUserContent({
         {/* Left Context Card */}
         <aside className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-4">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-base font-bold text-indigo-700 ring-1 ring-inset ring-indigo-600/20">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-very-light-green text-base font-bold text-slate-900 ring-1 ring-inset ring-slate-200">
               {user.name
                 .split(" ")
                 .map((part) => part[0])

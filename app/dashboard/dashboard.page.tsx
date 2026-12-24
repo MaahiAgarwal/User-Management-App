@@ -7,8 +7,8 @@ const ROLES: UserRole[] = ["Admin", "Editor", "Viewer"];
 const SIDEBAR_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { href: "/users", label: "Users" },
   { href: "/contact", label: "Contact" },
+  { href: "/users", label: "Users" },
   { href: "/faqs", label: "FAQs" },
   { href: "/dashboard", label: "Dashboard" },
 ] as const;
@@ -34,7 +34,6 @@ export default async function DashboardPage() {
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <main className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
         <PageHeader
-          eyebrow="Overview"
           title="User Management Dashboard"
           description="Monitor account status totals, role distribution, and recent team members."
           actions={
@@ -47,7 +46,7 @@ export default async function DashboardPage() {
               </Link>
               <Link
                 href="/users/new"
-                className="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                className="inline-flex items-center justify-center rounded-lg bg-very-light-red px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-xs transition hover:bg-very-light-green focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
               >
                 + Add User
               </Link>
@@ -56,7 +55,7 @@ export default async function DashboardPage() {
         />
 
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-          <aside className="h-fit rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-3">
+          <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-3">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Navigate
             </h2>
@@ -71,8 +70,8 @@ export default async function DashboardPage() {
                     aria-current={isCurrent ? "page" : undefined}
                     className={`block rounded-lg px-3 py-2 text-sm font-medium transition ${
                       isCurrent
-                        ? "bg-indigo-50 text-indigo-700"
-                        : "text-slate-700 hover:bg-slate-50 hover:text-indigo-700"
+                        ? "bg-very-light-red text-slate-900 shadow-xs"
+                        : "text-slate-700 hover:bg-very-light-green hover:text-slate-900"
                     }`}
                   >
                     {item.label}
@@ -87,7 +86,7 @@ export default async function DashboardPage() {
               </h3>
               <Link
                 href="/users/new"
-                className="mt-2 flex items-center rounded-lg px-3 py-2 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-50 hover:text-indigo-700"
+                className="mt-2 flex items-center rounded-lg px-3 py-2 text-sm font-semibold text-accent-ink transition hover:bg-very-light-green hover:text-slate-900"
               >
                 + Add User
               </Link>
@@ -140,7 +139,7 @@ export default async function DashboardPage() {
                   </p>
                   <StatusBadge status="Active" />
                 </div>
-                <p className="mt-2 text-3xl font-bold tracking-tight text-emerald-700">
+                <p className="mt-2 text-3xl font-bold tracking-tight text-accent-ink">
                   {activeUsers}
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
@@ -155,7 +154,7 @@ export default async function DashboardPage() {
                   </p>
                   <StatusBadge status="Inactive" />
                 </div>
-                <p className="mt-2 text-3xl font-bold tracking-tight text-amber-700">
+                <p className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
                   {inactiveUsers}
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
@@ -164,7 +163,7 @@ export default async function DashboardPage() {
               </div>
             </section>
 
-            {/* Role Breakdown & Recent Users */}
+            {/* Role Breakdown & Recent Accounts */}
             <section
               aria-label="Role breakdown and recent accounts"
               className="grid grid-cols-1 gap-6 lg:grid-cols-12"
@@ -201,7 +200,7 @@ export default async function DashboardPage() {
                 <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                   <div>
                     <h2 className="text-base font-semibold text-slate-900">
-                      Recent Users
+                      Recent Accounts
                     </h2>
                     <p className="text-xs text-slate-500">
                       Quick access to user profiles and details.
@@ -209,7 +208,7 @@ export default async function DashboardPage() {
                   </div>
                   <Link
                     href="/users"
-                    className="text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+                    className="text-xs font-semibold text-accent-ink hover:text-slate-900"
                   >
                     See all →
                   </Link>
@@ -229,7 +228,7 @@ export default async function DashboardPage() {
                         <div className="min-w-0">
                           <Link
                             href={`/users/${user.id}`}
-                            className="truncate text-sm font-semibold text-slate-900 hover:text-indigo-600"
+                            className="truncate text-sm font-semibold text-slate-900 hover:text-accent-ink"
                           >
                             {user.name}
                           </Link>

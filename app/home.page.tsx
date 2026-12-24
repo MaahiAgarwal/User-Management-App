@@ -26,7 +26,7 @@ export default async function HomePage() {
           actions={
             <Link
               href="/dashboard"
-              className="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+              className="inline-flex items-center justify-center rounded-lg bg-very-light-red px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-xs transition hover:bg-very-light-green focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
             >
               Open Dashboard
             </Link>
@@ -39,7 +39,7 @@ export default async function HomePage() {
         >
           <Link
             href="/dashboard"
-            className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-indigo-300"
+            className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-very-light-red"
           >
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Total Users
@@ -52,7 +52,7 @@ export default async function HomePage() {
 
           <Link
             href="/users?status=Active"
-            className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-emerald-300"
+            className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-very-light-green"
           >
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -60,7 +60,7 @@ export default async function HomePage() {
               </p>
               <StatusBadge status="Active" />
             </div>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-emerald-700">
+            <p className="mt-2 text-3xl font-bold tracking-tight text-accent-ink">
               {activeUsers}
             </p>
             <p className="mt-1 text-xs text-slate-500">Browse active accounts →</p>
@@ -68,7 +68,7 @@ export default async function HomePage() {
 
           <Link
             href="/users?status=Inactive"
-            className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-amber-300"
+            className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-very-light-green"
           >
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -76,7 +76,7 @@ export default async function HomePage() {
               </p>
               <StatusBadge status="Inactive" />
             </div>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-amber-700">
+            <p className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
               {inactiveUsers}
             </p>
             <p className="mt-1 text-xs text-slate-500">Browse inactive accounts →</p>

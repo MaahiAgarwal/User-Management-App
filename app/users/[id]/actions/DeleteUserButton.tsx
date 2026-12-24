@@ -59,7 +59,7 @@ export default function DeleteUserButton({
           setError(null);
           setIsOpen(true);
         }}
-        className="rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm font-medium text-red-700 transition hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+        className="rounded-lg border border-very-light-red bg-very-light-red px-4 py-2 text-sm font-medium text-accent-ink transition hover:bg-very-light-red/70 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
       >
         Delete User
       </button>

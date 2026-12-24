@@ -86,12 +86,19 @@ export default function FaqListClient({ faqs }: FaqListClientProps) {
   }
 
   return (
-    <section aria-label="Frequently asked questions" className="space-y-4">
+    <section aria-label="Frequently asked questions" className="space-y-6">
       <form
         onSubmit={handleAskQuestion}
-        className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
+        className="rounded-2xl border border-slate-200 bg-soft-blue p-5 shadow-sm sm:p-6"
       >
-        <h2 className="text-base font-semibold text-slate-900">Ask a Question</h2>
+        <div className="flex flex-col gap-1">
+          <span className="inline-flex w-fit rounded-full bg-very-light-green px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-900">
+            Ask the assistant
+          </span>
+          <h2 className="mt-1 text-lg font-semibold text-slate-900">
+            Ask a Question
+          </h2>
+        </div>
         <p className="mt-1 text-sm text-slate-600">
           Type a healthcare question to receive a general answer.
         </p>
@@ -105,12 +112,12 @@ export default function FaqListClient({ faqs }: FaqListClientProps) {
             value={question}
             onChange={(event) => setQuestion(event.target.value)}
             placeholder="e.g., What are the symptoms of dehydration?"
-            className="block min-h-20 flex-1 resize-y rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="block min-h-20 flex-1 resize-y rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
           />
           <button
             type="submit"
             disabled={isAsking}
-            className="inline-flex h-fit items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex h-fit items-center justify-center rounded-xl bg-very-light-red px-5 py-3 text-sm font-semibold text-slate-900 shadow-xs transition hover:bg-very-light-green focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isAsking ? "Getting answer..." : "Ask Question"}
           </button>
@@ -118,7 +125,7 @@ export default function FaqListClient({ faqs }: FaqListClientProps) {
         {askError && (
           <p
             role="alert"
-            className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+            className="mt-3 rounded-lg border border-very-light-red bg-very-light-red px-3.5 py-2.5 text-sm text-accent-ink"
           >
             {askError}
           </p>
@@ -126,7 +133,7 @@ export default function FaqListClient({ faqs }: FaqListClientProps) {
         {answer && (
           <div
             aria-live="polite"
-            className="mt-4 rounded-lg border border-indigo-100 bg-indigo-50/50 p-4"
+            className="mt-5 rounded-xl border border-slate-200 bg-soft-blue p-4 sm:p-5"
           >
             <h3 className="text-sm font-semibold text-indigo-900">Answer</h3>
             <p className="mt-2 whitespace-pre-line text-sm leading-6 text-slate-700">
@@ -136,7 +143,7 @@ export default function FaqListClient({ faqs }: FaqListClientProps) {
         )}
       </form>
 
-      <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <label className="sr-only" htmlFor="faq-search">
           Search FAQs
         </label>
@@ -158,8 +165,8 @@ export default function FaqListClient({ faqs }: FaqListClientProps) {
               onClick={() => setCategory(item)}
               className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                 category === item
-                  ? "bg-indigo-600 text-white shadow-2xs"
-                  : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                  ? "bg-very-light-red text-slate-900 shadow-2xs"
+                  : "border border-slate-200 bg-very-light-green text-slate-900 hover:bg-very-light-green/70"
               }`}
             >
               {item}
@@ -180,32 +187,32 @@ export default function FaqListClient({ faqs }: FaqListClientProps) {
             return (
               <article
                 key={safeKey}
-                className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs"
+                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md"
               >
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => toggleFaq(safeKey)}
-                  className="flex w-full items-start justify-between gap-4 px-5 py-4 text-left transition hover:bg-slate-50/80"
+                  className="flex w-full items-start justify-between gap-4 px-5 py-5 text-left transition hover:bg-soft-blue"
                 >
                   <span>
                     <span className="block text-base font-semibold text-slate-900">
                       {faq.question}
                     </span>
-                    <span className="mt-1 inline-flex rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-inset ring-slate-600/20">
+                    <span className="mt-2 inline-flex rounded-full bg-very-light-green px-2.5 py-1 text-xs font-medium text-slate-900 ring-1 ring-inset ring-slate-200">
                       {faq.category}
                     </span>
                   </span>
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-slate-200 text-sm font-semibold text-slate-500"
+                    className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-soft-blue text-sm font-semibold text-slate-700"
                   >
                     {isOpen ? "−" : "+"}
                   </span>
                 </button>
                 {isOpen && (
-                  <div className="border-t border-slate-100 px-5 py-4">
-                    <p className="whitespace-pre-line text-sm leading-6 text-slate-600">
+                  <div className="border-t border-slate-200 bg-soft-blue px-5 py-5">
+                    <p className="whitespace-pre-line text-sm leading-7 text-slate-700">
                       {faq.answer}
                     </p>
                   </div>

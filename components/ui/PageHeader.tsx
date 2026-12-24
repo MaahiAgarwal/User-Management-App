@@ -14,10 +14,10 @@ export default function PageHeader({
   actions,
 }: PageHeaderProps) {
   return (
-    <header className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
+    <header className="flex flex-col gap-5 border-b border-slate-200 pb-7 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0">
         {eyebrow && (
-          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+          <p className="text-xs font-semibold uppercase tracking-wider text-accent-ink">
             {eyebrow}
           </p>
         )}
@@ -25,7 +25,7 @@ export default function PageHeader({
           {title}
         </h1>
         {description && (
-          <p className="mt-1 break-words text-sm text-slate-600">
+          <p className="mt-2 max-w-2xl break-words text-sm leading-6 text-slate-600">
             {description}
           </p>
         )}

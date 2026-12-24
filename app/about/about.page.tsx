@@ -30,7 +30,7 @@ export default function AboutPage() {
           actions={
             <Link
               href="/users"
-              className="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+              className="inline-flex items-center justify-center rounded-lg bg-very-light-red px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-xs transition hover:bg-very-light-green focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
             >
               Browse Users
             </Link>
@@ -42,7 +42,7 @@ export default function AboutPage() {
           className="grid grid-cols-1 gap-4 lg:grid-cols-3"
         >
           <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent-ink">
               Domain
             </p>
             <h2 className="mt-2 text-base font-semibold text-slate-900">
@@ -55,7 +55,7 @@ export default function AboutPage() {
             </p>
           </article>
           <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent-ink">
               App Router
             </p>
             <h2 className="mt-2 text-base font-semibold text-slate-900">
@@ -68,7 +68,7 @@ export default function AboutPage() {
             </p>
           </article>
           <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent-ink">
               Interface
             </p>
             <h2 className="mt-2 text-base font-semibold text-slate-900">

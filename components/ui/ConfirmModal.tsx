@@ -53,12 +53,12 @@ export default function ConfirmModal({
 
   const confirmStyles =
     variant === "danger"
-      ? "bg-red-600 hover:bg-red-700 focus:ring-red-500"
-      : "bg-indigo-600 hover:bg-indigo-700 focus:ring-indigo-500";
+      ? "border border-very-light-red bg-very-light-red text-accent-ink hover:bg-very-light-red/70 focus:ring-indigo-500"
+      : "bg-very-light-red text-slate-900 hover:bg-very-light-green focus:ring-indigo-500";
   const iconStyles =
     variant === "danger"
-      ? "bg-red-50 text-red-600 ring-red-600/20"
-      : "bg-indigo-50 text-indigo-600 ring-indigo-600/20";
+      ? "bg-very-light-red text-accent-ink ring-slate-200"
+      : "bg-very-light-green text-slate-900 ring-slate-200";
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
@@ -90,7 +90,7 @@ export default function ConfirmModal({
         {error && (
           <div
             role="alert"
-            className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700"
+            className="mt-4 rounded-lg border border-very-light-red bg-very-light-red px-3.5 py-2.5 text-xs font-medium text-accent-ink"
           >
             {error}
           </div>
@@ -109,7 +109,9 @@ export default function ConfirmModal({
             type="button"
             disabled={loading}
             onClick={() => void onConfirm()}
-            className={`rounded-lg px-4 py-2 text-sm font-medium text-white shadow-xs transition focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 ${confirmStyles}`}
+            className={`rounded-lg px-4 py-2 text-sm font-medium shadow-xs transition focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 ${
+              variant === "danger" ? "text-accent-ink" : "text-slate-900"
+            } ${confirmStyles}`}
           >
             {confirmLabel}
           </button>
