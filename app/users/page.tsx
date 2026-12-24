@@ -1,23 +1,38 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { getUsers } from "@/lib/users";
+import { getUsers, type UserRole } from "@/lib/users";
 import PageHeader from "@/components/ui/PageHeader";
 import UsersDirectoryClient from "./UsersDirectoryClient";
 
 const PAGE_SIZE = 3;
+const VALID_ROLES: UserRole[] = ["Admin", "Editor", "Viewer"];
+
+export const metadata: Metadata = {
+  title: "Users Directory",
+  description: "Search, filter, and paginate user accounts.",
+};
 
 interface UsersPageProps {
-  searchParams: Promise<{ page?: string | string[] }>;
+  searchParams: Promise<{ page?: string | string[]; role?: string | string[] }>;
 }
 
 export default async function UsersPage({ searchParams }: UsersPageProps) {
   const resolvedParams = await searchParams;
+
   const rawPage = Array.isArray(resolvedParams.page)
     ? resolvedParams.page[0]
     : resolvedParams.page;
-
   const parsedPage = Number.parseInt(rawPage ?? "1", 10);
   const currentPage =
     Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+
+  const rawRole = Array.isArray(resolvedParams.role)
+    ? resolvedParams.role[0]
+    : resolvedParams.role;
+  const initialRole: UserRole | "All" =
+    rawRole && VALID_ROLES.includes(rawRole as UserRole)
+      ? (rawRole as UserRole)
+      : "All";
 
   const users = await getUsers();
 

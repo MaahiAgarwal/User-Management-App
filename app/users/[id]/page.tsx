@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getUserById } from "@/lib/users";
@@ -6,6 +7,25 @@ import DeleteUserButton from "./DeleteUserButton";
 
 interface UserDetailsPageProps {
   params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: UserDetailsPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const user = await getUserById(id);
+
+  if (!user) {
+    return {
+      title: "User Not Found",
+      description: "The requested user record could not be found.",
+    };
+  }
+
+  return {
+    title: `${user.name} (${user.role})`,
+    description: `Account details and status for ${user.name} (${user.email}).`,
+  };
 }
 
 async function UserDetailsContent({
